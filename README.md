@@ -1,52 +1,214 @@
-# Masar
-## Modern Data Engineering for AI Systems
+# 🚕 Masar Mini-Lakehouse
 
-**SDA-DSC-214 · King Saud University students · Instructor: Meaad Al-Marri**
+**From messy transport feeds to one trusted source of truth, built in five days.**
 
-Build one Mini-Lakehouse across five evenings. You will keep raw data, produce trusted trip records, apply corrections, ingest events, reject defective data and serve AI/BI consumers. Run every lab in **Google Colab** and save your work to **your own GitHub repository each day**.
+An end-to-end data-engineering project. It keeps every raw delivery, removes duplicates, applies late data and approved corrections safely, streams GPS events through Kafka, blocks bad data with a quality gate, and serves reconciled BI and AI-ready outputs.
 
-[Open the learning portal](https://almiyead-rgb.github.io/masar-ai-data-engineering-ksu/) · [Start here](docs/START_HERE.md) · [Project brief](project/README.md) · [Compare results](docs/EXPECTED_OUTPUTS.md) · [Submit your project](project/SUBMISSION.md)
+👥 **Team:** Abdulaziz Alfuraih (AFUR) · Abdulmajeed Alnashwan (a-Nash1)<br/>
+🎓 **Project type:** Team course project, Modern Data Engineering for AI Systems (SDA-DSC-214)
 
-## Your five-day route
+![Trips](https://img.shields.io/badge/trusted%20trips-75-257de0?style=for-the-badge)
+![Fare](https://img.shields.io/badge/total%20fare-SAR%201%2C880.60-257de0?style=for-the-badge)
+![GPS](https://img.shields.io/badge/GPS%20events-217-257de0?style=for-the-badge)
+![Checks](https://img.shields.io/badge/lab%20checks-all%20passed-0aac23?style=for-the-badge)
 
-| Day | What you add to your project | Labs | Slides | Colab |
-|---|---|---|---:|---|
-| [1](day01/README.md) | Architecture, source evidence and Bronze | 01 + 02 | [20](slides/day01.md) | [Open Day 1](https://colab.research.google.com/github/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day01/STUDENT.ipynb) |
-| [2](day02/README.md) | ELT, trusted Silver and dbt | 03 | [20](slides/day02.md) | [Open Day 2](https://colab.research.google.com/github/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day02/STUDENT.ipynb) |
-| [3](day03/README.md) | Delta corrections, constraints and history | 04 | [20](slides/day03.md) | [Open Day 3](https://colab.research.google.com/github/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day03/STUDENT.ipynb) |
-| [4](day04/README.md) | Kafka, quality, observability and governance | 05 + 06 | [20](slides/day04.md) | [Open Day 4](https://colab.research.google.com/github/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day04/STUDENT.ipynb) |
-| [5](day05/README.md) | Gold, AI/BI, recovery and final delivery | 07 + 08 | [20](slides/day05.md) | [Open Day 5](https://colab.research.google.com/github/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day05/STUDENT.ipynb) |
+![PySpark](https://img.shields.io/badge/PySpark-3.5.8-E25A1C?logo=apachespark&logoColor=white)
+![Delta Lake](https://img.shields.io/badge/Delta%20Lake-3.3.3-00ADD4?logo=delta&logoColor=white)
+![dbt](https://img.shields.io/badge/dbt-1.9.8-FF694B?logo=dbt&logoColor=white)
+![Kafka](https://img.shields.io/badge/Kafka-4.0.2-231F20?logo=apachekafka&logoColor=white)
+![Great Expectations](https://img.shields.io/badge/Great%20Expectations-1.7.0-FF6310)
+![Colab](https://img.shields.io/badge/Run%20in-Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)
 
-Each evening runs **17:00–21:00, Asia/Riyadh**: 150 minutes of explanation and demonstrations, one 60-minute lab, and two 15-minute prayer breaks. The instructor adjusts both prayer-break positions for the actual course dates. The lab time is a planning allocation, not a student deadline or a completion requirement. This gives 20 scheduled hours and 17.5 learning hours. Activities, questions and answers are included in the 20 slides for each day.
+> [!TIP]
+> **New here? Start with the [📄 full project write-up](student/PROJECT_README.md).** To see the work itself, open any day below in Colab. The notebooks already contain our executed outputs.
 
-## What you will build
+---
 
-Masar uses a small, fixed, synthetic dataset for a fictional transport company. Repeated deliveries, late records and approved corrections make its reports disagree unless the pipeline handles them explicitly. Your project uses **PySpark, Delta Lake, dbt, Kafka and Great Expectations** to produce traceable tables and reusable analytics inputs.
+## 📑 Contents
 
-The final products reconcile **75 trips, SAR 1,880.60 and 217 distinct location events**. You also create three historical AI-feature rows; unobserved future labels remain `NULL`. These are expected values for this training fixture, not operational statistics or a trained-model result. [Read the output contracts](day05/DATA_PRODUCTS.md).
+- [The problem in one picture](#problem)
+- [How the pipeline works](#pipeline)
+- [The five-day journey](#journey)
+- [Key results](#results)
+- [Where to find things](#structure)
+- [Quick start](#quick-start)
+- [Limitations](#limitations)
+- [Attribution](#attribution)
 
-## How you work every day
+---
 
-1. Read the day's concepts and watch the demonstration.
-2. Open the daily notebook in Colab and restore your previous state when needed.
-3. Complete the small code/decision tasks, run the real components and inspect their outputs.
-4. Write your answer before revealing the model answer; add an observed result as evidence.
-5. Save the executed notebook, your notes and small reports to GitHub. Keep the full handoff archive on Drive for the next session.
+<a name="problem"></a>
 
-A notebook save does not back up all files in the Colab runtime. Follow the [daily GitHub and Drive workflow](docs/GIT_WORKFLOW.md).
+## 🧩 The problem in one picture
 
-## Assessment and certificates
+Masar is a fictional transport company operating in Riyadh, Jeddah and Dammam. Its data behaves like real data does. The same trip file arrives **twice**, three trips arrive **late**, one fare is **corrected** afterwards, GPS messages are **re-sent**, and a batch arrives with **seven broken rows**.
 
-Your cumulative project is marked **out of 100**. **Attend all five days and earn at least 70 points to pass.** If you attend all five days but do not submit a project, or score below 70, you receive an **attendance certificate only**. A project awaiting assessment remains pending. Fewer than five attended days does not meet the completion requirement; the organizer confirms any attendance-certificate eligibility for that case.
+If you simply count what arrived, you get the wrong business:
 
-[Project rubric](assessment/RUBRIC.md) · [Certificate policy](assessment/CERTIFICATES.md) · [Learning outcomes and evidence](docs/ALIGNMENT.md)
+![What arrived vs what is real](docs/images/01_received_vs_trusted.png)
 
-## Compare evidence accurately
+> [!IMPORTANT]
+> Bronze received **150 trip rows**, but only **75 trips** really happened. Our pipeline keeps every delivery for audit, but publishes exactly **one trusted row per trip and per GPS event**.
 
-[Expected outputs](docs/EXPECTED_OUTPUTS.md) describe the fixed scenario. [Execution evidence](docs/VERIFICATION.md) states which environment actually ran the code. Compare your own saved results with both. Different timings, session paths and run IDs are normal; counts, business values and rejection decisions must satisfy their contracts.
+---
 
-## Course credit
+<a name="pipeline"></a>
 
-Developed for **Modern Data Engineering for AI Systems (SDA-DSC-214)**, with course materials by **Meaad Al-Marri**, based on [the original Masar repository](https://github.com/almiyead-rgb/masar-modern-data-engineering). Preserve this attribution in your project. Include [SDAIA Academy](https://github.com/SDAIAAcademy) and `#SDAIAAcademy` in your final README and submission message.
+## ⚙️ How the pipeline works
 
-[Data dictionary](data/DICTIONARY.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Primary sources](docs/SOURCES.md)
+```mermaid
+flowchart LR
+    A["📥 Raw files<br/>trips · drivers · GPS"] --> B["🥉 Bronze<br/>keep every delivery"]
+    K["📡 Kafka stream<br/>GPS events"] --> B
+    B --> C["🥈 Silver<br/>one row per trip / event<br/>late data + corrections"]
+    C --> D{"🛡️ Quality gate<br/>Great Expectations"}
+    D -- "❌ bad rows" --> Q["🚧 Quarantine<br/>with reasons"]
+    D -- "✅ approved" --> E["🥇 Gold release<br/>8 products"]
+    E --> F["📊 BI star schema"]
+    E --> G["🤖 AI features"]
+```
+
+| Layer | Plain-English job | Tool |
+|---|---|---|
+| 🥉 **Bronze** | Store everything exactly as it arrived, so nothing is ever lost | Spark + Delta Lake |
+| 🥈 **Silver** | Keep one clean, typed, up-to-date row per real trip or event | Spark MERGE, dbt |
+| 🛡️ **Quality gate** | Refuse a batch with any bad row, and park the bad rows with a reason | Great Expectations |
+| 🥇 **Gold / BI / AI** | Publish ready-to-use tables that all agree on the same totals | Spark + Delta, release pointer |
+| 📡 **Streaming** | Bring GPS events in continuously, and resume safely after a restart | Kafka + Structured Streaming |
+
+---
+
+<a name="journey"></a>
+
+## 🗓️ The five-day journey
+
+```mermaid
+flowchart LR
+    D1["Day 1<br/>🥉 Bronze<br/>144 receipts → 72 trips"] --> D2["Day 2<br/>🥈 Silver + dbt<br/>75 trips"]
+    D2 --> D3["Day 3<br/>✏️ Correction<br/>SAR 18 → 23"]
+    D3 --> D4["Day 4<br/>📡 Kafka + 🛡️ Quality<br/>7 rows quarantined"]
+    D4 --> D5["Day 5<br/>🥇 BI + AI release<br/>SAR 1,880.60"]
+```
+
+| Day | What we built | Executed notebook | Our notes |
+|---|---|---|---|
+| 1 | Raw data kept safely in Bronze, plus a cost comparison | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/A-edu/masar-ai-data-engineering-ksu/blob/main/day01/STUDENT.ipynb) | [Lab 01](student/day01/LAB01_NOTES.md) · [Lab 02](student/day01/LAB02_NOTES.md) · [Reflection](student/day01/REFLECTION.md) |
+| 2 | Trusted Silver trips; the same logic rebuilt in dbt | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/A-edu/masar-ai-data-engineering-ksu/blob/main/day02/STUDENT.ipynb) | [Lab 03](student/day02/LAB03_NOTES.md) · [Reflection](student/day02/REFLECTION.md) |
+| 3 | A fare correction applied exactly once; safe undo | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/A-edu/masar-ai-data-engineering-ksu/blob/main/day03/STUDENT.ipynb) | [Lab 04](student/day03/LAB04_NOTES.md) · [Reflection](student/day03/REFLECTION.md) |
+| 4 | Kafka GPS stream; quality gate and quarantine | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/A-edu/masar-ai-data-engineering-ksu/blob/main/day04/STUDENT.ipynb) | [Lab 05](student/day04/LAB05_NOTES.md) · [Lab 06](student/day04/LAB06_NOTES.md) · [Reflection](student/day04/REFLECTION.md) |
+| 5 | 8 published Gold, BI and AI tables; crash recovery | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/A-edu/masar-ai-data-engineering-ksu/blob/main/day05/STUDENT.ipynb) | [Lab 07](student/day05/LAB07_NOTES.md) · [Lab 08](student/day05/LAB08_NOTES.md) · [Reflection](student/day05/REFLECTION.md) |
+
+---
+
+<a name="results"></a>
+
+## 📈 Key results
+
+### 1. Repeated deliveries never inflate the numbers
+
+| Step | Trips | Total fare |
+|---|---:|---:|
+| Original trips (delivered twice, counted once) | 72 | SAR 1,794.60 |
+| ➕ 3 late trips | 75 | SAR 1,875.60 |
+| ✏️ Approved correction (`SYN_T0001`: 18 → 23) | 75 | **SAR 1,880.60** |
+| 🔁 Same correction delivered again | 75 | SAR 1,880.60 *(unchanged ✅)* |
+
+> [!NOTE]
+> A correction says "the fare **is** 23", not "add 5". Replaying it changes nothing, which is exactly what a trustworthy pipeline should do.
+
+### 2. Streaming: deliveries grow, real events don't
+
+![Kafka phases](docs/images/02_streaming_phases.png)
+
+### 3. The quality gate stops bad data at the door
+
+![Quality gate](docs/images/03_quality_gate.png)
+
+### 4. The final release agrees everywhere
+
+![Fare by city](docs/images/04_fare_by_city.png)
+
+- **8 published tables:** 2 Gold summaries, a BI star schema (1 fact table and 3 dimensions), and 2 AI tables.
+- 🤖 **AI features** use only data available at the decision time (`completed_trips_24h` = 8 trips per city).
+- ❓ **Future outcomes are left blank (NULL)**, not zero, because they hadn't happened yet.
+- 💥 **Crash test:** we forced a failure halfway through publishing. Users kept seeing the last good release, and the rebuild was identical.
+
+<details>
+<summary><b>🔍 More detail: all checks, per-phase numbers and benchmarks</b></summary>
+
+<br/>
+
+| Day | Checks passed | Highlights |
+|---|---:|---|
+| 1 | 7 / 7 Bronze checks | Delta version 0 still reads the original 72 rows |
+| 2 | 5 / 5 staging, 5 / 5 Silver, dbt `PASSED_DBT_NATIVE` | dbt rows 72 / 72 / 75 / 75, 0 warnings |
+| 3 | 6 / 6 transactions, 7 / 7 maintenance | negative fare blocked; DELETE undone with RESTORE |
+| 4 | 13 / 13 streaming, 9 / 9 quality | receipts 216 → 219, events 216 → 217 |
+| 5 | 4 / 4 recovery, 16 / 16 serving | totals reconcile across Gold, BI and AI |
+
+**Speed check (Day 1):** CSV and Delta gave identical answers. On this tiny table CSV was faster, so we chose Delta for its history and safety, not for speed.
+
+![Benchmark](docs/images/05_benchmark.png)
+
+</details>
+
+---
+
+<a name="structure"></a>
+
+## 🗂️ Where to find things
+
+```text
+📦 masar-ai-data-engineering-ksu
+├── 📓 day01 … day05/STUDENT.ipynb   ← our executed notebooks (with outputs)
+├── 🧑‍🎓 student/
+│   ├── 📄 PROJECT_README.md         ← full write-up (start here)
+│   ├── 🏗️ DECISIONS.md              ← why a lakehouse, and the trade-offs
+│   ├── ⏱️ BENCHMARKS.md             ← CSV vs Delta timings and cost model
+│   ├── 🔐 GOVERNANCE.md             ← ownership, lineage, access, retention
+│   ├── 📝 day01 … day05/            ← lab notes and daily reflections
+│   └── 🧾 results/day01 … day05/    ← evidence files from our runs (JSON/CSV)
+├── 🖼️ docs/images/                  ← the charts in this README
+├── 🗃️ data/masar-small-v1/          ← fixed synthetic dataset
+├── 🧠 src/masar/                    ← course pipeline code
+└── 🧱 day02/dbt/                    ← dbt models and tests
+```
+
+---
+
+<a name="quick-start"></a>
+
+## 🚀 Quick start
+
+1. Click any **Open in Colab** badge above.
+2. In Colab, choose **Runtime → Change runtime type → CPU**, runtime version **2026.07**.
+3. Run the setup cell (it installs and checks the exact versions).
+4. Run the Drive cell and click **Connect to Google Drive** right away. From Day 2 on, it restores the previous day automatically from `MyDrive/Masar_Project`.
+5. Run the lab cells top to bottom, then the save cell.
+
+> [!WARNING]
+> The default **"Latest"** Colab runtime fails the course's Python 3.12 check, so pick **2026.07**. The Colab free tier also allows only a few open runtimes, so close yesterday's runtime once it's saved.
+
+---
+
+<a name="limitations"></a>
+
+## ⚖️ Interpretation and limitations
+
+- 🧪 **Synthetic data only:** every ID starts with `SYN_`. No real people, trips or places are involved.
+- 🔬 **Small on purpose:** a classroom-sized dataset, with one writer, one Kafka broker and one Spark session. We make no claims about scale, speed or failover.
+- 🤖 **No model was trained:** the AI tables are inputs and unobserved future labels only, so no accuracy is claimed.
+- 🔐 **Design vs enforcement:** per-layer access rules, broker security and retention periods are documented decisions, not enforced controls ([GOVERNANCE.md](student/GOVERNANCE.md)).
+- 📜 The governance notes are not legal advice or a compliance certificate.
+
+---
+
+<a name="attribution"></a>
+
+## 🎓 Training-program attribution
+
+This project was completed for **Modern Data Engineering for AI Systems (SDA-DSC-214)**, King Saud University students, with course materials by **Meaad Al-Marri**, as part of **SDAIA Academy** training.
+
+Built on [the course repository](https://github.com/almiyead-rgb/masar-ai-data-engineering-ksu) and [the original Masar materials](https://github.com/almiyead-rgb/masar-modern-data-engineering).
+
+Training-program reference: [SDAIA Academy on GitHub](https://github.com/SDAIAAcademy). #SDAIAAcademy
