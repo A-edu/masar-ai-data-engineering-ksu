@@ -1,0 +1,63 @@
+{
+  "business_event_digest": "e28fad43b3399ac26960a6f10ee08deeb6e040fe71f245208ad4099801e213b5",
+  "checkpoint": "checkpoints/day04/gps_a55f2f3c4853426fa13b14b1f5351619",
+  "phase": "restart",
+  "progress": [
+    {
+      "batchId": 3,
+      "durationMs": {
+        "latestOffset": 249,
+        "triggerExecution": 408
+      },
+      "id": "1f3684df-f444-4a3b-8622-315f11653924",
+      "inputRowsPerSecond": 0.0,
+      "name": "masar_gps_a55f2f3c4853426fa13b14b1f5351619",
+      "numInputRows": 0,
+      "processedRowsPerSecond": 0.0,
+      "runId": "655ef9bf-a28e-4e88-bcaa-d1739fc6ffe5",
+      "sink": {
+        "description": "DeltaSink[/content/masar-resume-day04-0exyy6io/outputs/day01_bronze_qo_8n_b1/mini_lakehouse/bronze/gps_stream/a55f2f3c4853426fa13b14b1f5351619]",
+        "numOutputRows": -1
+      },
+      "sources": [
+        {
+          "description": "KafkaV2[Subscribe[masar-day04-a55f2f3c4853426fa13b14b1f5351619]]",
+          "endOffset": {
+            "masar-day04-a55f2f3c4853426fa13b14b1f5351619": {
+              "0": 108,
+              "1": 108
+            }
+          },
+          "inputRowsPerSecond": 0.0,
+          "latestOffset": {
+            "masar-day04-a55f2f3c4853426fa13b14b1f5351619": {
+              "0": 108,
+              "1": 108
+            }
+          },
+          "metrics": {
+            "avgOffsetsBehindLatest": "0.0",
+            "maxOffsetsBehindLatest": "0",
+            "minOffsetsBehindLatest": "0"
+          },
+          "numInputRows": 0,
+          "processedRowsPerSecond": 0.0,
+          "startOffset": {
+            "masar-day04-a55f2f3c4853426fa13b14b1f5351619": {
+              "0": 108,
+              "1": 108
+            }
+          }
+        }
+      ],
+      "stateOperators": [],
+      "timestamp": "2026-12-03T19:14:56.025Z"
+    }
+  ],
+  "query_id": "1f3684df-f444-4a3b-8622-315f11653924",
+  "query_run_id": "655ef9bf-a28e-4e88-bcaa-d1739fc6ffe5",
+  "target": "mini_lakehouse/bronze/gps_stream/a55f2f3c4853426fa13b14b1f5351619",
+  "transport_rows": 216,
+  "unique_event_ids": 216,
+  "unique_transport_keys": 216
+}
